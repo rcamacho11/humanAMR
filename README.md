@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/logo.svg" alt="HumanAMR logo" width="120">
+
 # HumanAMR
 
 **An autonomous mobile robot that searches a warehouse and finds people who aren't on the map.**<br>

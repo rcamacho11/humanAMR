@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- gear -->
+  <g fill="#000">
+    <g id="tooth"><rect x="56" y="6" width="16" height="18" rx="2"/></g>
+    <use href="#tooth" transform="rotate(45 64 64)"/>
+    <use href="#tooth" transform="rotate(90 64 64)"/>
+    <use href="#tooth" transform="rotate(135 64 64)"/>
+    <use href="#tooth" transform="rotate(180 64 64)"/>
+    <use href="#tooth" transform="rotate(225 64 64)"/>
+    <use href="#tooth" transform="rotate(270 64 64)"/>
+    <use href="#tooth" transform="rotate(315 64 64)"/>
+    <circle cx="64" cy="64" r="46"/>
+  </g>
+  <circle cx="64" cy="64" r="36" fill="#fff"/>
+  <!-- AMR -->
+  <g fill="#000">
+    <rect x="58" y="45" width="12" height="7" rx="2"/>   <!-- lidar -->
+    <rect x="62" y="51" width="4" height="5"/>           <!-- lidar mast -->
+    <rect x="40" y="55" width="48" height="20" rx="5"/>  <!-- body -->
+    <circle cx="51" cy="78" r="7" stroke="#fff" stroke-width="2.5"/>
+    <circle cx="77" cy="78" r="7" stroke="#fff" stroke-width="2.5"/>
+  </g>
+  <rect x="74" y="61" width="9" height="4" rx="2" fill="#fff"/> <!-- front sensor -->
+</svg>
