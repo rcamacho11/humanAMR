@@ -1,0 +1,35 @@
+# Parameters for the amr_patrol nodes, tuned for the TurtleBot 4 in the
+# Nav2 / MRTP warehouse world (RPLIDAR A1, 0.05 m map).
+
+human_detector:
+  ros__parameters:
+    map_frame: map
+    max_detection_range: 6.0        # m; AMCL error and beam spacing grow with range
+    csv_path: "~/detected_humans.csv"  # "" disables the log
+
+    detector:
+      map_tolerance: 0.30           # m from a mapped obstacle that still counts as "on the map"
+      cluster_tolerance: 0.40       # m; merges both legs of a person into one cluster
+      min_cluster_points: 4
+      min_cluster_width: 0.10       # m
+      max_cluster_width: 1.00       # m; rejects pallets, carts, displaced shelving
+      max_unexplained_ratio: 0.35   # reject scan if this much disagrees with map (mislocalised)
+
+    tracker:
+      association_radius: 0.50      # m
+      min_hits: 5                   # scans before a candidate is confirmed (~0.5 s at 10 Hz)
+      candidate_timeout: 2.0        # s
+      duplicate_radius: 1.50        # m; re-detections closer than this are the same person
+
+patrol:
+  ros__parameters:
+    map_frame: map
+    robot_frame: base_link
+    expected_humans: 2              # stop once this many are found; 0 = cover the whole map
+    pause_on_detection_sec: 3.0     # stop and "inspect" each new person; 0 = don't stop
+    goal_timeout_sec: 90.0
+
+    coverage:
+      waypoint_spacing: 1.5         # m between candidate viewpoints
+      min_clearance: 0.45           # m; robot_radius 0.22 + margin, keeps goals reachable
+      sensing_radius: 4.0           # m; <= max_detection_range so "observed" means "searched"
