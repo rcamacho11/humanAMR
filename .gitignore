@@ -1,8 +1,19 @@
+# colcon workspace artefacts
 build/
 install/
 log/
-*.pyc
-__pycache__/
-.colcon/
-.vscode/
 
+# editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# python
+__pycache__/
+*.pyc
+
+# runtime output
+detected_humans.csv
+frames_*.gv
+frames_*.pdf
